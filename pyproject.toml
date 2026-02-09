@@ -1,0 +1,49 @@
+[project]
+name = "multi-agent-rag-financial"
+version = "0.1.0"
+requires-python = ">=3.11,<3.15"
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+readme = "README.md"
+
+dependencies = [
+    "fastapi (>=0.128.6,<0.129.0)",
+    "uvicorn[standard] (>=0.40.0,<0.41.0)",
+    "langchain (>=1.2.9,<2.0.0)",
+    "langchain-openai (>=1.1.8,<2.0.0)",
+    "langgraph (>=1.0.8,<2.0.0)",
+    "pydantic (>=2.12.5,<3.0.0)",
+    "pandas (<3)",
+    "numpy (>=2.4.2,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "tiktoken (>=0.12.0,<0.13.0)",
+    "pypdf (>=6.7.0,<7.0.0)",
+    "chromadb (>=1.5.0,<2.0.0)",
+    "faiss-cpu (>=1.13.2,<2.0.0)",
+    "streamlit (>=1.54.0,<2.0.0)",
+    "langchain-community (>=0.4.1,<0.5.0)"
+]
+
+[tool.poetry]
+packages = [{include = "multi_agents_fnc_reports", from = "app"}]
+
+
+
+[tool.poetry.dependencies]
+pydantic = "^2.12.5"
+pdfplumber = "^0.11.9"
+langchain-community = "^0.4.1"
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+

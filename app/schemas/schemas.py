@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict
+from typing import List, Optional, Dict, Any
 import uuid
 
 class AgentInput(BaseModel):
@@ -11,26 +11,27 @@ class AgentInput(BaseModel):
     time_period: Optional[str] = Field(default=None, description="Período de tempo relevante para a consulta, se aplicável")
 
 class AgentOutput(BaseModel):
-    id: uuid.uuid4 = Field(description="Identificador único do resultado do agente")
-    result: dict = Field(default_factory=dict, description="Resultado da consulta processada pelo agente") 
+    id: uuid.UUID = Field(description="Identificador único do resultado do agente")
+    result: dict = Field(default_factory=dict, description="Resultado da consulta processada pelo agente")
     reasoning: str = Field(description="Raciocínio ou explicação do agente sobre como chegou ao resultado")
     sources: List[str] = Field(default_factory=list, description="Lista de fontes ou documentos utilizados pelo agente para chegar ao resultado")
     confidence: float = Field(description="Nível de confiança do agente no resultado, entre 0 e 1")
     error: Optional[str] = Field(default=None, description="Mensagem de erro, caso o agente tenha encontrado algum problema durante o processamento da consulta")
 
 class ExtractionResult(AgentOutput):
-    result: Dict[str, any] = Field(
+    id: uuid.UUID = Field(description="Identificador único do resultado do agente")
+    result: Dict[str, Any] = Field(
         default_factory=dict,
         json_schema_extra={
             "metrics": dict,
             "period": str,
             "company": str,
-        }, 
+        },
         description="Resultado da extração de métricas, incluindo os valores extraídos, o período de tempo e a empresa relacionada"
     )
 
 class SentimentResult(AgentOutput):
-    result: Dict[str, any] = Field(
+    result: Dict[str, Any] = Field(
         default_factory=dict,
         json_schema_extra={
             "sentiment": str,
@@ -42,7 +43,7 @@ class SentimentResult(AgentOutput):
     )
 
 class QAResult(AgentOutput):
-    result: Dict[str, any] = Field(
+    result: Dict[str, Any] = Field(
         default_factory=dict,
         json_schema_extra={
             "answer": str,
@@ -51,3 +52,16 @@ class QAResult(AgentOutput):
         description= "Resultado da resposta a uma pergunta, incluindo a resposta final e o raciocínio passo a passo (chain of thought) utilizado pelo agente para chegar à resposta"
     )
 
+
+class Chunk(BaseModel):
+    id: int
+    text: str
+    page: int
+    metadata: dict[str, Any]
+
+class Document(BaseModel):
+    id: uuid.UUID
+    filename: str
+    total_pages: int
+    processing_time: float
+    chunks: List[Chunk]

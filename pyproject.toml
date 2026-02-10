@@ -43,6 +43,7 @@ packages = [{include = "multi_agents_fnc_reports", from = "app"}]
 pydantic = "^2.12.5"
 pdfplumber = "^0.11.9"
 langchain-community = "^0.4.1"
+docling = "^2.72.0"
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

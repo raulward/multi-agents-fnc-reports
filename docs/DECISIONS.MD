@@ -13,3 +13,11 @@
 **Trade-offs**: Possui menor escalabilidade e não possui backup em nuvem.
 
 ## 3. LLM Provider: Anthropic Claude 3.5 Sonnet e GPT 4.0o-mini
+
+
+## 4. Estratégia de chunking
+
+Serão aplicadas 3 tipos de estratégias para os documentos identificados:
+1. **Earning reports**:
+2. **Atas de reunião**:
+3. **Transcripts**:
